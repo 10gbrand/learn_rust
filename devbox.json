@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.18.4/.schema/devbox.schema.json",
+  "packages": [
+    "rustup@latest",
+    "zellij@latest",
+    "helix@latest",
+    "glow@latest",
+    "bacon@latest"
+  ],
+  "shell": {
+    "init_hook": [
+      "export RUSTUP_HOME=\"$DEVBOX_PROJECT_ROOT/.devbox/rustup\"",
+      "export CARGO_HOME=\"$DEVBOX_PROJECT_ROOT/.devbox/cargo\"",
+      "export PATH=\"$CARGO_HOME/bin:$PATH\"",
+      "rustup show active-toolchain >/dev/null 2>&1 || rustup toolchain install"
+    ],
+    "scripts": {
+      "start": "zellij --layout layouts/rust.kdl",
+      "test": "cargo test"
+    }
+  }
+}

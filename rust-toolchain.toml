@@ -1,0 +1,6 @@
+# Bestämmer vilken Rust-version projektet använder, på alla maskiner.
+# Uppdatera versionen här när du vill byta till en nyare Rust.
+[toolchain]
+channel = "1.99.0"
+components = ["rustfmt", "clippy", "rust-analyzer", "rust-src"]
+profile = "minimal"

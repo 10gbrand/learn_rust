@@ -1,0 +1,36 @@
+// Zellij-layout för Rust-studierna. Startas med: devbox run start
+//
+// Flik "Kod":    helix till vänster, bacon (tester) uppe till höger,
+//                en vanlig terminal nere till höger (cargo run, glow ...)
+// Flik "Claude": Claude Code i helskärm
+//
+// Byt flik med Alt + vänster/höger (eller Ctrl+t och sedan siffran).
+layout {
+    default_tab_template {
+        pane size=1 borderless=true {
+            plugin location="zellij:tab-bar"
+        }
+        children
+        pane size=2 borderless=true {
+            plugin location="zellij:status-bar"
+        }
+    }
+
+    tab name="Kod" focus=true {
+        pane split_direction="vertical" {
+            pane name="editor" size="60%" focus=true command="hx" {
+                args "src/bin/kap01_ovning.rs"
+            }
+            pane split_direction="horizontal" {
+                pane name="tester (bacon)" command="bacon" {
+                    args "test"
+                }
+                pane name="terminal"
+            }
+        }
+    }
+
+    tab name="Claude" {
+        pane name="claude" command="claude"
+    }
+}
