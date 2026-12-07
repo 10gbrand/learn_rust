@@ -1,0 +1,15 @@
+{
+  "rust-analyzer.linkedProjects": [
+    "Cargo.toml",
+    "rustlings/Cargo.toml"
+  ],
+
+  // Stäng av förslagsrutan som dyker upp medan du skriver
+  "editor.quickSuggestions": { "other": "off", "comments": "off", "strings": "off" },
+  // Inga förslag efter t.ex. "." eller "::"
+  "editor.suggestOnTriggerCharacters": false,
+  // Ingen grå "spöktext" (t.ex. Copilot)
+  "editor.inlineSuggest.enabled": false,
+  // Enter gör alltid en ny rad, och väljer aldrig ett förslag
+  "editor.acceptSuggestionOnEnter": "off"
+}

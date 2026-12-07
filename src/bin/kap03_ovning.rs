@@ -1,13 +1,14 @@
-// Kapitel 1 – övningar
+// Kapitel 3 (Common Programming Concepts) – GIS-övningar
+// Gör gärna Rustlings-övningarna variables, functions och if först.
 //
 // Byt ut varje `todo!()` mot riktig kod. Kör testerna med:
-//     cargo test --bin kap01_ovning
+//     cargo test --bin kap03_ovning
 //
 // I början är alla tester röda (de "panikar" på todo!()).
 // Målet är att få alla gröna. Gör en i taget!
 //
 // Tips: kör bara ett test åt gången med
-//     cargo test --bin kap01_ovning ovning_1
+//     cargo test --bin kap03_ovning ovning_1
 
 #![allow(unused)] // stänger av varningar om oanvända variabler medan du jobbar
 
@@ -75,7 +76,7 @@ fn punkt_som_wkt(lon: f64, lat: f64) -> String {
 }
 
 fn main() {
-    println!("Kör testerna med: cargo test --bin kap01_ovning");
+    println!("Kör testerna med: cargo test --bin kap03_ovning");
 }
 
 // ---------------------------------------------------------------------------

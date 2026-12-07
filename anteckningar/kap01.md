@@ -1,4 +1,4 @@
-# Kapitel 1 – Some basics
+# Kapitel 1 – Getting Started
 
 ## Det viktigaste jag lärde mig
 -

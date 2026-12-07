@@ -1,7 +1,11 @@
 # Lär mig Rust – instruktioner till Claude
 
-Det här är ett studieprojekt. Jag (Mattias) lär mig Rust med boken
-**"Learn Rust in a Month of Lunches"** (Dave MacLeod) och använder Claude som lärare.
+Det här är ett studieprojekt. Jag (Mattias) lär mig Rust och använder Claude som lärare.
+
+- **Huvudbok:** [The Rust Programming Language](https://doc.rust-lang.org/book/) ("The Book").
+- **Övningar:** [Rustlings](https://github.com/rust-lang/rustlings), som följer bokens kapitel,
+  plus egna GIS-övningar som Claude skriver.
+- **Andra förklaring:** *Learn Rust in a Month of Lunches* (Dave MacLeod), när The Book känns tung.
 
 ## Om mig
 - Kan lite grundläggande Python, inget mer.
@@ -17,27 +21,31 @@ Det här är ett studieprojekt. Jag (Mattias) lär mig Rust med boken
 - När kompilatorn ger fel: hjälp mig läsa felmeddelandet, översätt och förklara det.
 - **Ge inte färdiga lösningar på övningar direkt.** Börja med en ledtråd, sedan en
   tydligare ledtråd, och visa lösningen bara om jag ber om det.
+  Det gäller även Rustlings: titta inte i `rustlings/solutions/` åt mig om jag inte ber om det.
 - Lägg till nya nyckelbegrepp i `ordlista.md`.
 
 ## Projektstruktur
 - `framsteg.md`: var jag är i boken och vad jag behöver öva mer på. **Läs den först.**
 - `ordlista.md`: begrepp engelska → svenska.
-- `anteckningar/kapNN.md`: mina anteckningar och frågor per kapitel.
+- `anteckningar/kapNN.md`: mina anteckningar och frågor per kapitel i The Book.
 - `src/bin/kapNN.rs`: bokens exempel som jag skriver av och experimenterar med.
-- `src/bin/kapNN_ovning.rs`: övningar med `todo!()` och tester.
+- `src/bin/kapNN_ovning.rs`: GIS-övningar med `todo!()` och tester.
   Körs med `cargo test --bin kapNN_ovning`.
+- `rustlings/`: Rustlings-övningarna (eget Cargo-projekt). Framstegen sparas i
+  `rustlings/.rustlings-state.txt`, så kolla den för att se var jag är.
 
 ## Miljö
-- Devbox (`devbox.json`) installerar rustup, zellij, helix, glow och bacon.
-  Rust-versionen styrs av `rust-toolchain.toml`. Rust installeras i `.devbox/`.
-- `devbox run start` öppnar zellij med `layouts/rust.kdl`.
-- Editorn är **helix** (`hx`). Ge helix-tips när det passar, jag är ny på den också.
+- Editor: **VS Code** med rust-analyzer (se `.vscode/`).
+- Devbox (`devbox.json`) installerar rustup och Rustlings. Rust installeras i `.devbox/`.
+  Rust-versionen styrs av `rust-toolchain.toml`.
+- `devbox run rustlings` startar Rustlings (bevakar filer och kör om när jag sparar).
 
-## Övningar
+## GIS-övningar
 - Skriv funktioner med `todo!()` och färdiga `#[test]` som jag ska få gröna.
 - Håll dig till det jag har lärt mig hittills i boken (se `framsteg.md`).
   Använd inte begrepp från senare kapitel utan att förklara dem.
-- Börja lätt och öka svårigheten. Gör övningarna GIS-inspirerade.
+- Börja lätt och öka svårigheten. Upprepa inte Rustlings, utan visa hur samma
+  begrepp används i GIS-sammanhang.
 - När jag är klar: granska koden, visa mer idiomatisk Rust och uppdatera `framsteg.md`.
 
 ## Quiz

@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "rust-lang.rust-analyzer",
+    "tamasfe.even-better-toml",
+    "jetpack-io.devbox",
+    "vadimcn.vscode-lldb"
+  ]
+}

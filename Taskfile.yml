@@ -1,0 +1,81 @@
+# Vanliga kommandon för projektet. Kör `task` för att se alla.
+# Allt körs via `devbox run`, så det fungerar även utanför `devbox shell`.
+# Exempel:
+#   task kör -- kap01          (kör src/bin/kap01.rs)
+#   task testa -- kap03_ovning (kör testerna i en övning)
+version: "3"
+
+vars:
+  DEVBOX: devbox run --
+
+tasks:
+  default:
+    desc: Visa alla kommandon
+    silent: true
+    cmds:
+      - task --list
+
+  rustlings:
+    desc: Starta Rustlings (bevakar filer och kör om när du sparar)
+    interactive: true
+    dir: rustlings
+    cmds:
+      - "{{.DEVBOX}} rustlings"
+
+  kör:
+    desc: "Kör ett program i src/bin, t.ex. `task kör -- kap01`"
+    aliases: [run]
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - "{{.DEVBOX}} cargo run --bin {{.CLI_ARGS}}"
+
+  testa:
+    desc: "Kör testerna för en övning, t.ex. `task testa -- kap03_ovning`"
+    aliases: [test]
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - "{{.DEVBOX}} cargo test --bin {{.CLI_ARGS}}"
+
+  testa-allt:
+    desc: Kör alla tester i projektet
+    aliases: [test-all]
+    cmds:
+      - "{{.DEVBOX}} cargo test"
+
+  kolla:
+    desc: Kontrollera att koden kompilerar (snabbare än att bygga)
+    aliases: [check]
+    cmds:
+      - "{{.DEVBOX}} cargo check --all-targets"
+
+  clippy:
+    desc: Få tips om mer idiomatisk Rust från Clippy
+    cmds:
+      - "{{.DEVBOX}} cargo clippy --all-targets"
+
+  formatera:
+    desc: Formatera all kod med rustfmt
+    aliases: [fmt]
+    cmds:
+      - "{{.DEVBOX}} cargo fmt"
+
+  lista:
+    desc: Lista programmen i src/bin
+    aliases: [ls]
+    silent: true
+    cmds:
+      - ls src/bin | sed 's/\.rs$//'
+
+  rensa:
+    desc: Ta bort byggfiler (target/)
+    aliases: [clean]
+    cmds:
+      - "{{.DEVBOX}} cargo clean"
+
+  bok:
+    desc: Öppna The Rust Book i webbläsaren
+    aliases: [book]
+    cmds:
+      - open https://doc.rust-lang.org/book/
